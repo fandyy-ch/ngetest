@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>selamat ulang tahun</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:20px;
+width:70%;
+max-width:700px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+img{
+width:200px;
+border-radius:20px;
+margin-top:20px;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+.balloons{
+position:fixed;
+bottom:-100px;
+width:100%;
+display:flex;
+justify-content:space-around;
+pointer-events:none;
+}
+
+.balloon{
+width:40px;
+height:60px;
+background:#ff4d6d;
+border-radius:50%;
+position:relative;
+animation:float 10s infinite;
+}
+
+.balloon::after{
+content:"";
+position:absolute;
+width:2px;
+height:40px;
+background:#555;
+top:60px;
+left:50%;
+}
+
+.balloon:nth-child(2){background:#ff9a9e;animation-delay:2s;}
+.balloon:nth-child(3){background:#f6d365;animation-delay:4s;}
+.balloon:nth-child(4){background:#fda085;animation-delay:6s;}
+.balloon:nth-child(5){background:#fecfef;animation-delay:8s;}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-120vh);}
+}
+
+@keyframes fall{
+0%{
+transform:translateY(0);
+}
+100%{
+transform:translateY(100vh);
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>selamat ulang tahun riskaa 🎂</h1>
+
+<p>
+hari ini adalah hari spesial seseorang
+yang sangat berarti bagi pandi.
+</p>
+
+<img src="riska1.jpg">
+
+<br>
+
+<a href="page2.html">
+<button>lanjut ➜</button>
+</a>
+
+</div>
+<div class="balloons">
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+</div>
+
+<div class="hearts"></div>
+
+<script>
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.innerHTML="🤍";
+heart.style.position="fixed";
+heart.style.top="-20px";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize="20px";
+heart.style.animation="fall 5s linear";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+</body>
+</html>
